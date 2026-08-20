@@ -1,11 +1,402 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>济州团建方案选择</title><style>
-:root{--ink:#15212b;--muted:#677681;--paper:#fbfbf8;--line:#e6e9ea;--blue:#356b79;--sea:#eaf4f5;--sand:#f5efe3;--green:#e8f0e7;--accent:#f4a261;--white:#fff;}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}.hero{position:relative;min-height:440px;color:white;display:flex;align-items:flex-end;background-size:cover;background-position:center;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,31,.08),rgba(10,25,31,.78));z-index:-1}.hero .wrap{width:100%;padding-bottom:44px}.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.86}.hero h1{font-size:44px;line-height:1.12;margin:10px 0 14px;max-width:850px}.hero p{font-size:18px;max-width:820px;margin:0;opacity:.94}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(5px);font-size:13px;border:1px solid rgba(255,255,255,.3)}.topbar{position:sticky;top:0;background:rgba(251,251,248,.92);backdrop-filter:blur(12px);z-index:20;border-bottom:1px solid var(--line)}.topbar .wrap{display:flex;gap:8px;overflow:auto;padding-top:10px;padding-bottom:10px}.topbar a{white-space:nowrap;padding:8px 12px;border-radius:9px;font-size:14px}.topbar a:hover{background:#edf2f2}.intro{padding:44px 0 10px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.summary{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.summary b{display:block;font-size:16px;margin-bottom:7px}.summary p{margin:0;color:var(--muted);font-size:14px}.section{padding:48px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:22px;align-items:flex-end;margin-bottom:22px}.section-head h2{font-size:30px;margin:0;line-height:1.25}.section-head p{margin:0;max-width:620px;color:var(--muted)}.day-label{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.08em}.photo{height:260px;border-radius:18px;background-size:cover;background-position:center;margin:18px 0 22px;box-shadow:0 12px 34px rgba(21,33,43,.09)}.schedule{display:grid;gap:10px}.schedule-card{display:grid;grid-template-columns:110px 1fr;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.time{padding:16px 14px;font-weight:700;color:var(--blue);background:#f3f7f7;border-right:1px solid var(--line)}.card-body{padding:15px 18px}.card-body h4{margin:0 0 3px;font-size:16px}.card-body p{margin:0;color:#4d5d67;font-size:14px}.note{margin:18px 0;padding:16px 18px;border-radius:14px;background:var(--sand);border:1px solid #eadfc9}.note strong{color:#805c25}.choice{background:linear-gradient(135deg,#f8fbfb,#eef5f3);border:1px solid #d9e7e4;padding:22px;border-radius:18px}.choice h3{margin:0 0 7px}.choice p{margin:0;color:var(--muted)}.footer{padding:38px 0 56px;color:var(--muted);font-size:13px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:10px 15px;border-radius:10px;background:var(--ink);color:white;font-size:14px}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}
-@media(max-width:760px){.wrap{padding:0 16px}.hero{min-height:390px}.hero h1{font-size:34px}.hero p{font-size:16px}.summary-grid{grid-template-columns:1fr}.section{padding:36px 0}.section-head{display:block}.section-head h2{font-size:26px;margin-bottom:8px}.photo{height:210px}.schedule-card{grid-template-columns:84px 1fr}.time{font-size:13px;padding:14px 10px}.card-body{padding:13px 14px}}
-@media print{.topbar,.buttons{display:none}.hero{min-height:300px}.section{break-inside:avoid}.photo{height:190px}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f0e6" />
+  <meta name="description" content="三体团队北京往返济州岛，2026年9月10日至14日，西线、南线、东线轻松包车攻略。" />
+  <title>三体 · 济州｜11人团建路线</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>:root{--paper:#f3f0e6;--ink:#173b3c;--muted:#6a7770;--coral:#ef6b50;--yellow:#f3c94f;--aqua:#92c9c3;--dark:#0d3032;--line:rgba(23,59,60,.16);--white:#fffdf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans KR",sans-serif;line-height:1.6}a{color:inherit}button,input{font:inherit}button{color:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.hero{min-height:720px;color:var(--white);background:var(--dark);position:relative;overflow:hidden;padding-bottom:38px}.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}.hero::before{width:520px;height:520px;background:var(--coral);right:-190px;top:-150px}.hero::after{width:360px;height:360px;border:95px solid var(--aqua);left:-220px;bottom:-210px;opacity:.75}.topbar{width:min(1160px,calc(100% - 40px));margin:auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;border-bottom:1px solid rgba(255,255,255,.18)}.brand{text-decoration:none;font-weight:750;letter-spacing:.08em;font-size:14px}.brand-dot{display:inline-block;width:12px;height:12px;border:3px solid var(--yellow);border-radius:50%;margin-right:9px;vertical-align:-1px}.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{text-decoration:none;font-size:14px;opacity:.84}.nav-links a:hover{opacity:1}.nav-links .version-chip{border:1px solid rgba(255,255,255,.45);padding:7px 12px;border-radius:99px;color:var(--yellow);opacity:1}.hero-grid{width:min(1160px,calc(100% - 40px));margin:86px auto 62px;display:grid;grid-template-columns:1.45fr .8fr;gap:110px;align-items:center;position:relative;z-index:1}.eyebrow,.section-kicker{margin:0 0 14px;font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--coral)}.hero .eyebrow{color:var(--yellow)}h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(58px,8.8vw,122px);line-height:.84;letter-spacing:-.06em;margin:0 0 32px;font-weight:600}h1 span{display:block;color:var(--aqua);font-family:Inter,"Noto Sans KR",sans-serif;font-size:.2em;letter-spacing:.18em;margin-top:25px}.lede{max-width:660px;color:rgba(255,255,255,.74);font-size:18px}.hero-actions,.tool-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.primary-btn,.ghost-btn,.text-btn{border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:12px 22px;font-weight:750;transition:transform .2s,background .2s}.primary-btn{background:var(--coral);color:#fff}.ghost-btn{border:1px solid currentColor;background:transparent}.hero .ghost-btn{color:#fff}.text-btn{background:transparent;color:var(--muted);padding-inline:8px}.primary-btn:hover,.ghost-btn:hover{transform:translateY(-2px)}.hero-card{padding:30px;background:var(--yellow);color:var(--dark);border-radius:28px 28px 5px 28px;transform:rotate(1.5deg);box-shadow:0 25px 60px rgba(0,0,0,.22)}.tiny-label{font-size:11px;letter-spacing:.16em;font-weight:850;opacity:.55}.stay-row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:15px 0;border-top:1px solid rgba(13,48,50,.2)}.stay-row strong{width:36px;height:36px;background:var(--dark);color:#fff;border-radius:50%;display:grid;place-items:center}.stay-row span{line-height:1.35;font-weight:750}.stay-row em{font-style:normal;font-size:13px;font-weight:500;opacity:.65}.micro-note{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(13,48,50,.2);font-size:13px}.hero-stats{width:min(1160px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1}.hero-stats div{padding:15px 18px;border-left:1px solid rgba(255,255,255,.15)}.hero-stats b,.hero-stats span{display:block}.hero-stats b{color:var(--yellow);font-size:20px}.hero-stats span{font-size:12px;opacity:.6}
+.notice{display:flex;gap:18px;margin-top:48px;padding:22px 28px;background:#fff5cc;border:1px solid #e7d688;border-radius:18px}.notice-icon{flex:0 0 28px;height:28px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:900}.notice p{margin:2px 0 0;color:var(--muted)}.route-intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:end;padding-top:115px}h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(38px,5vw,64px);line-height:1;margin-bottom:0;letter-spacing:-.04em}.route-intro>p{color:var(--muted);max-width:620px;margin-bottom:4px}.day-switcher{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-bottom:1px solid var(--line)}.day-tab{text-align:left;cursor:pointer;border:0;border-top:4px solid transparent;padding:20px;background:rgba(255,255,255,.28)}.day-tab span,.day-tab b,.day-tab em{display:block}.day-tab span{font-size:11px;color:var(--muted);letter-spacing:.12em}.day-tab b{font-size:18px;margin:2px 0}.day-tab em{font-style:normal;color:var(--muted);font-size:12px}.day-tab.active{background:var(--white);border-top-color:var(--coral)}.route-panels{margin-top:28px}.route-panel{display:none;grid-template-columns:.78fr 1.22fr;min-height:760px;background:var(--white);border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(34,52,48,.08)}.route-panel.active{display:grid}.route-photo{min-height:100%;position:relative;overflow:hidden;background:var(--aqua)}.route-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.88) contrast(.96)}.route-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,48,50,.6));pointer-events:none}.photo-tag{position:absolute;z-index:2;left:26px;bottom:24px;color:#fff;font-weight:850;letter-spacing:.14em;font-size:12px}.image-edit{display:none;position:absolute;z-index:3;right:18px;top:18px;border:0;border-radius:99px;padding:8px 13px;background:#fff;cursor:pointer;font-size:12px}body.editing .image-edit{display:block}.route-body{padding:42px 46px 34px}.route-title{display:flex;justify-content:space-between;gap:20px}.route-title p{font-size:11px;font-weight:850;color:var(--coral);letter-spacing:.11em;margin-bottom:3px}.route-title h3{font-family:Georgia,"Songti SC",serif;font-size:40px;margin-bottom:12px}.effort{text-align:right;font-size:11px;color:var(--muted)}.effort span,.effort b{display:block;white-space:nowrap}.effort b{color:var(--coral);letter-spacing:2px}.east-choice-head{margin:10px 0 18px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:#fffaf0}.east-choice-head>div:first-child>b{font-size:14px}.east-choice-head>div:first-child>p{margin:2px 0 12px;color:var(--muted);font-size:12px}.east-choice-tabs{display:flex;gap:8px;flex-wrap:wrap}.east-choice-tab{border:1px solid var(--line);border-radius:99px;padding:7px 13px;background:transparent;cursor:pointer;font-size:12px;font-weight:800}.east-choice-tab.active{border-color:var(--coral);background:var(--coral);color:#fff}.east-choice{display:none}.east-choice.active{display:block}.route-thesis{padding:14px 16px;background:#eef5f1;color:var(--muted);border-left:4px solid var(--aqua);font-size:14px}.timeline{list-style:none;margin:28px 0 22px;padding:0}.timeline li{display:grid;grid-template-columns:68px 1fr;gap:14px;position:relative;padding-bottom:21px}.timeline li:not(:last-child)::after{content:"";position:absolute;left:27px;top:26px;bottom:3px;width:1px;background:var(--line)}.timeline li[data-transfer]::before{content:attr(data-transfer);position:absolute;z-index:1;left:2px;top:42px;width:51px;padding:3px 1px;border:1px solid #d7ddd8;border-radius:99px;background:var(--cream);color:var(--muted);font-size:9px;font-weight:750;line-height:1;text-align:center;white-space:nowrap}.timeline time{font-size:12px;font-weight:850;color:var(--coral);padding-top:2px}.timeline b{font-size:15px}.timeline small{color:var(--muted);font-size:11px;margin-left:5px}.timeline p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.timeline a{font-size:11px;color:var(--coral);text-underline-offset:3px}.map-links{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:4px}.map-links a:last-child{color:#167e82}.route-metrics{display:flex;flex-wrap:wrap;gap:8px}.route-metrics span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:11px}
+.map-section{margin-top:120px;padding:90px 0;background:var(--dark);color:#fff}.light{color:var(--yellow)}.map-head{display:flex;justify-content:space-between;gap:30px;align-items:end}.map-legend{display:flex;gap:6px;flex-wrap:wrap}.map-legend button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:12px}.map-legend button.active{background:var(--yellow);border-color:var(--yellow);color:var(--dark)}.map-wrap{margin-top:38px;position:relative}#map{height:610px;border-radius:24px;background:#d5e3d9;overflow:hidden}.map-note{position:absolute;z-index:500;top:24px;left:24px;width:245px;background:rgba(255,253,247,.94);color:var(--dark);padding:20px;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.map-note p{color:var(--muted);font-size:12px;line-height:1.5;margin:5px 0 15px}.legend-row{font-size:12px;margin-top:6px}.legend-row i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}.dot-east{background:#ed6a4f}.dot-west{background:#d8a916}.dot-south{background:#167e82}.leaflet-popup-content-wrapper{border-radius:12px}.map-popup b,.map-popup>span{display:block}.map-popup>span{color:#66736d;font-size:12px}.map-popup .map-links{display:flex;margin-top:7px}.map-popup a{color:#e45d43;font-size:11px}.map-popup .map-links a:last-child{color:#167e82}.route-marker span{display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50%;color:#fff;font-weight:850;font-size:12px;box-shadow:0 3px 9px rgba(0,0,0,.28)}
+.decision{padding:120px 0 100px}.decision-heading{display:flex;align-items:end;justify-content:space-between}.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.decision-grid article{min-height:280px;padding:28px;background:var(--white);border-top:5px solid var(--aqua)}.decision-grid article:nth-child(2){border-top-color:var(--yellow);transform:translateY(22px)}.decision-grid article:nth-child(3){border-top-color:var(--coral)}.decision-grid span{font-family:Georgia,serif;font-size:46px;color:var(--aqua)}.decision-grid h3{margin:18px 0 8px;font-size:21px}.decision-grid p{color:var(--muted);font-size:14px}.arrival{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:110px}.arrival-card{border-radius:20px;padding:34px;background:var(--aqua)}.arrival-card+.arrival-card{background:var(--yellow)}.arrival-card h3{font-family:Georgia,"Songti SC",serif;font-size:30px;margin-bottom:10px}.arrival-card p:last-child{margin-bottom:0}.names{padding:70px;background:var(--white);border-radius:28px;margin-bottom:90px}.name-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;margin-top:38px;border-top:1px solid var(--line);border-left:1px solid var(--line)}.name-grid span,.name-grid b{padding:13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.name-grid b{font-family:"Noto Sans KR",sans-serif;background:#eef5f1}.edit-tools{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;padding:48px;border:2px dashed var(--aqua);border-radius:24px;margin-bottom:90px}.edit-tools h2{font-size:44px}.edit-tools p{color:var(--muted);margin:14px 0 0}.tool-buttons{justify-content:flex-end;margin:0}body.editing [data-editable],body.editing [data-editable-key]{outline:2px dashed var(--coral);outline-offset:4px;border-radius:3px;cursor:text}.sources{padding-bottom:100px}.sources h2{font-size:42px}.sources>p:not(.section-kicker){color:var(--muted);max-width:700px;margin-top:18px}.source-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.source-links a{border:1px solid var(--line);padding:8px 13px;border-radius:99px;font-size:12px;text-decoration:none;background:rgba(255,255,255,.38)}footer{background:#092728;color:rgba(255,255,255,.65);padding:28px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between}footer p{margin:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;margin-top:58px}.hero-card{max-width:520px;transform:none}.hero-stats{grid-template-columns:1fr 1fr}.route-intro,.route-panel,.edit-tools{grid-template-columns:1fr}.route-photo{min-height:420px}.route-panel.active{display:grid}.decision-grid{grid-template-columns:1fr}.decision-grid article:nth-child(2){transform:none}.name-grid{grid-template-columns:1fr 1fr}.tool-buttons{justify-content:flex-start}}
+@media(max-width:620px){.wrap,.topbar,.hero-grid,.hero-stats{width:min(100% - 24px,1160px)}.nav-links{gap:12px}.nav-links a:first-child{display:none}.hero{min-height:auto}.hero-grid{margin-bottom:40px}h1{font-size:58px}.lede{font-size:16px}.hero-stats b{font-size:16px}.notice{margin-top:22px;padding:18px}.route-intro{padding-top:80px;gap:24px}.day-tab{padding:12px 8px}.day-tab b{font-size:14px}.day-tab em{display:none}.route-photo{min-height:270px}.route-body{padding:28px 20px}.route-title h3{font-size:31px}.timeline li{grid-template-columns:55px 1fr}.timeline li:not(:last-child)::after{left:22px}.map-section{padding:70px 0}.map-head{display:block}.map-legend{margin-top:25px}#map{height:580px}.map-note{position:relative;inset:auto;width:auto;margin-top:12px}.decision{padding:80px 0}.arrival{grid-template-columns:1fr;margin-bottom:80px}.names{padding:28px 20px}.name-grid{grid-template-columns:1fr 1fr}.name-grid span,.name-grid b{padding:9px;font-size:11px}.edit-tools{padding:28px 20px;gap:24px}.edit-tools h2,.sources h2{font-size:36px}}
+@media print{.topbar,.hero-actions,.day-switcher,.map-legend,.edit-tools,.image-edit,footer{display:none!important}.hero{min-height:0;padding:30px}.hero-grid{margin:0 auto 20px}.hero-card{box-shadow:none}.route-panel{display:grid!important;page-break-inside:avoid;margin-bottom:20px;box-shadow:none;border:1px solid #ddd}.route-photo{min-height:400px}.map-section{page-break-before:always}}
+.print-plan-title{display:none}
+.timeline .transfer-time{position:absolute;z-index:1;left:2px;top:42px;width:51px;padding:3px 1px;border:1px solid #d7ddd8;border-radius:99px;background:var(--cream);color:var(--muted);font-size:9px;font-weight:750;line-height:1;text-align:center;white-space:nowrap}
+@media print{
+  @page{size:A4;margin:12mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.hero-actions,.day-switcher,.map-legend,.edit-tools,.image-edit,.east-choice-head,footer{display:none!important}
+  body.editing [data-editable],body.editing [data-editable-key]{outline:0!important}
+  .wrap,.hero-grid,.hero-stats{width:100%;max-width:none}
+  .hero{min-height:0;padding:12mm 0;background:var(--dark);break-after:page}
+  .hero::before,.hero::after{display:none}
+  .hero-grid{grid-template-columns:1.35fr .8fr;gap:12mm;margin:0 0 8mm}
+  .hero-card{padding:7mm;box-shadow:none;transform:none}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  h1{font-size:54pt}
+  .notice{margin-top:5mm;padding:4mm;break-inside:avoid}
+  .route-intro{display:block;padding-top:8mm;margin-bottom:8mm}
+  .route-intro>p{max-width:none;margin-top:4mm}
+  .route-panels{width:100%;margin:0}
+  .route-panel,.route-panel.active{display:block!important;min-height:0;margin:0 0 8mm;border:1px solid #d9ddd9;border-radius:0;overflow:visible;box-shadow:none;break-before:page;page-break-inside:auto}
+  .route-photo{height:52mm;min-height:0}
+  .route-body{padding:7mm 8mm}
+  .route-title h3{font-size:27pt;margin-bottom:4mm}
+  .route-thesis{font-size:9.5pt;break-inside:avoid}
+  .east-choice,.east-choice.active{display:block!important}
+  .east-choice[data-east-plan="coast"]{break-before:page}
+  .print-plan-title{display:block;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid var(--coral);font-family:Georgia,"Songti SC",serif;font-size:20pt;color:var(--ink)}
+  .timeline{margin:6mm 0 5mm}
+  .timeline li{grid-template-columns:20mm 1fr;gap:4mm;padding-bottom:5mm;break-inside:avoid}
+  .timeline li:not(:last-child)::after{left:8mm}
+  .timeline li[data-transfer]::before,.timeline .transfer-time{left:1mm;top:10mm;width:16mm}
+  .timeline p{font-size:9pt}
+  .route-metrics{break-inside:avoid}
+  .map-section{margin-top:0;padding:12mm 0;background:var(--dark);break-before:page}
+  #map{height:165mm;border-radius:0}
+  .map-note{position:relative;inset:auto;width:auto;margin-top:4mm;box-shadow:none}
+  .decision,.arrival,.names,.sources{break-before:page}
+  .decision{padding:12mm 0}
+  .decision-grid{gap:4mm;margin-top:8mm}
+  .decision-grid article{min-height:0;padding:6mm;break-inside:avoid}
+  .decision-grid article:nth-child(2){transform:none}
+  .arrival{margin:0;gap:4mm}
+  .arrival-card,.names{break-inside:avoid}
+  .names{padding:8mm;margin-bottom:0}
+  .sources{padding:12mm 0}
+}
+</style>
+  <style>.notice + .notice{margin-top:14px;background:#e8f3ef;border-color:#b7d6ce}</style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <nav class="topbar" aria-label="页面导航">
+      <a class="brand" href="#top"><span class="brand-dot"></span>JEJU · 2026</a>
+      <div class="nav-links"><a href="#routes">三日路线</a><a href="#map-section">地图</a><a href="#tools">修改</a></div>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">版本 A · 三线环岛｜北京 ⇄ 济州 · 11位成年人 · 包车</p>
+        <h1>三体 · 济州<span>삼체 · 제주</span></h1>
+        <p class="lede" data-editable>2026.09.10—09.14｜前两晚住安德面 Beuriana Private 与 Beurini Private，后两晚住济州市乐天城市酒店；三天按西线 → 南线 → 东线安排，只换一次住宿。</p>
+        <div class="hero-actions"><a class="primary-btn" href="#routes">看三日行程</a><a class="ghost-btn" href="#map-section">打开中韩地图</a></div>
+      </div>
+      <aside class="hero-card" aria-label="行程摘要">
+        <p class="tiny-label">本案推荐</p>
+        <div class="stay-row"><strong>住</strong><span>安德面民宿 2 晚 + 乐天城市 2 晚<br /><em>안덕면 → 롯데시티호텔 제주</em></span></div>
+        <div class="stay-row"><strong>玩</strong><span>西海岸 · 西归浦 · 东海岸<br /><em>每天 4–6 个停靠点</em></span></div>
+        <div class="stay-row"><strong>累</strong><span>整体 2.5 / 5<br /><em>城山登顶为自选项</em></span></div>
+        <p class="micro-note">总原则：10–11 日住安德面民宿；12 日南线结束后带行李北上，12–13 日连住乐天城市。</p>
+      </aside>
+    </div>
+    <div class="hero-stats" aria-label="行程关键数据">
+      <div><b>3</b><span>个片区</span></div><div><b>2</b><span>个住宿点</span></div><div><b>≈ 5–7km</b><span>每日步行</span></div><div><b>09:30</b><span>统一出发</span></div>
+    </div>
+  </header>
 
-.choice-page{padding:54px 0 70px}.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.route{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(21,33,43,.06)}.route-img{height:230px;background-size:cover;background-position:center}.route-body{padding:24px}.route h2{margin:0 0 8px;font-size:25px}.route p{color:var(--muted);margin:0 0 16px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.meta span{background:#f5f7f7;padding:9px 10px;border-radius:9px;font-size:13px}@media(max-width:760px){.route-grid{grid-template-columns:1fr}}
-</style></head><body><header class="hero" style="min-height:380px;background-image:url('https://api.cdn.visitjeju.net/photomng/imgpath/202409/20/c8bf6191-832c-4605-a948-96f07f6112d2.webp')"><div class="wrap"><div class="eyebrow">JEJU · TEAM RETREAT 2026</div><h1>济州岛团建 · 两套行程方案</h1><p>2026.09.10—09.14｜供团队内部讨论与确认。点击任一方案查看完整日程，手机端可直接浏览。</p><div class="chips"><span class="chip">11人</span><span class="chip">4晚5天</span><span class="chip">北京 ⇄ 济州</span></div></div></header><main class="choice-page"><div class="wrap"><div class="route-grid">
-<article class="route"><div class="route-img" style="background-image:url('https://api.cdn.visitjeju.net/photomng/imgpath/202110/20/003f420c-6efe-41e9-93b7-00fe6ac5e83b.webp')"></div><div class="route-body"><h2>方案 A｜东西南分区</h2><p>前两晚济州市区，后两晚西归浦 KAL。把东、西、南三条路线拆开，只搬一次酒店，适合想多看几个区域的版本。</p><div class="meta"><span>住宿：2+2 晚</span><span>搬酒店：1 次</span><span>覆盖：东 / 西 / 南</span><span>节奏：丰富但不赶</span></div><a class="btn" href="方案A_东西南分区.html">查看方案 A →</a></div></article>
-<article class="route"><div class="route-img" style="background-image:url('https://api.cdn.visitjeju.net/photomng/imgpath/202408/21/a5e290f2-dd50-44b8-a5e1-ef52991520d3.webp')"></div><div class="route-body"><h2>方案 B｜东线 PLAYCE 连住</h2><p>四晚都住 PLAYCE CAMP JEJU，以城山、牛岛和东北海岸为核心。不搬行李，集合简单，天气不好也方便调换三天顺序。</p><div class="meta"><span>住宿：PLAYCE 4 晚</span><span>搬酒店：0 次</span><span>覆盖：东线为主</span><span>节奏：更松弛</span></div><a class="btn" href="方案B_东线PLAYCE连住.html">查看方案 B →</a></div></article>
-</div><div class="note" style="margin-top:22px"><strong>说明：</strong> 本页用于路线选择。机票、酒店报价和接送班次可继续用配套 Excel 统一收集；最终景点和船班以天气及现场情况为准。</div></div></main><footer class="footer"><div class="wrap">内部团建行程讨论稿 · 2026</div></footer></body></html>
+  <main>
+    <section class="notice wrap" aria-label="季节提示">
+      <span class="notice-icon">i</span><div><strong>9月海边按“散步拍照”安排。</strong><p>济州官方公布的 2026 海水浴场运营期到 9 月 6 日；你们 9 月 11–13 日到访时，不把正式下水、救生服务或水上项目作为行程前提。</p></div>
+    </section>
+    <section class="notice wrap" aria-label="住宿安排提示">
+      <span class="notice-icon">住</span><div><strong>前两晚安德面民宿，后两晚济州市乐天城市。</strong><p>Beuriana Private：济州特别自治道西归浦市安德面东广里 5-210；Beurini Private：同区域东广里 5-153。9 月 12 日南线结束后统一带行李入住乐天城市酒店。</p></div>
+    </section>
+
+    <section class="route-intro wrap" id="routes">
+      <div><p class="section-kicker">THE 3-DAY PLAN</p><h2 data-editable-key="routes-heading">三天，三个方向</h2></div>
+      <p data-editable>周五从安德面民宿走西线并原路回住处；周六退房后慢游南线，傍晚带行李北上入住济州市乐天城市；周日从市区出发，东线在“牛岛 + 日出峰”和“咸德 + 月汀里 + 涉地可支”之间二选一。</p>
+    </section>
+
+    <section class="day-switcher wrap" aria-label="选择路线">
+      <button class="day-tab" data-day="east"><span>SUN 13</span><b data-editable-key="tab-east-title">东线 · 二选一</b><em>우도 / 동부 해안</em></button>
+      <button class="day-tab active" data-day="west"><span>FRI 11</span><b data-editable-key="tab-west-title">西线 · 茶园</b><em>애월 → 오설록</em></button>
+      <button class="day-tab" data-day="south"><span>SAT 12</span><b data-editable-key="tab-south-title">南线 · 瀑布</b><em>중문 → 제주시</em></button>
+    </section>
+
+    <section class="route-panels wrap">
+      <article class="route-panel" data-panel="east">
+        <div class="route-photo">
+          <img data-image-key="east" src="https://api.cdn.visitjeju.net/photomng/imgpath/202409/20/c8bf6191-832c-4605-a948-96f07f6112d2.webp" alt="城山日出峰海岸景观" />
+          <button class="image-edit" data-image="east" type="button">替换图片网址</button><div class="photo-tag">EAST · 동쪽</div>
+        </div>
+        <div class="route-body">
+          <div class="route-title"><div><p>DAY 03 · 9月13日 周日</p><h3 data-editable-key="panel-east-title">东线二选一</h3></div><div class="effort"><span>轻松度</span><b>●●○○○</b></div></div>
+          <div class="east-choice-head">
+            <div><b>当天早上再定</b><p>天气稳定、大家想坐船就选 A；风浪较大、有人不想坐船或更想轻松拍照就选 B。</p></div>
+            <div class="east-choice-tabs" role="tablist" aria-label="东线两套方案">
+              <button class="east-choice-tab active" data-east-choice="udo" type="button">A · 牛岛 + 日出峰</button>
+              <button class="east-choice-tab" data-east-choice="coast" type="button">B · 三段海岸</button>
+            </div>
+          </div>
+          <div class="east-choice active" data-east-plan="udo">
+          <h4 class="print-plan-title">方案一：牛岛＋日出峰</h4>
+          <p class="route-thesis" data-editable>牛岛作为东线主角，岛上只选 1–2 个海滩和一顿午餐，不赶环岛全景点。咸德、月汀里和涉地可支改为停航时的陆地备选。</p>
+          <ol class="timeline">
+            <li><span class="transfer-time" aria-label="路段时间">车程≈80分</span><time>09:30</time><div><b>乐天城市酒店出发 <small>롯데시티호텔 제주</small></b><p data-editable>早餐后准时集合，从乐天城市酒店直接去城山港，不在北部海岸加停靠点。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">候船≈30分</span><time>10:50</time><div><b>城山港客运码头 <small>성산포항종합여객터미널</small></b><p data-editable>现场以当天船班为准，预留购票、证件核验和排队登船时间。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%ED%8F%AC%ED%95%AD%EC%A2%85%ED%95%A9%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%9F%8E%E5%B1%B1%E6%B8%AF%E5%AE%A2%E8%BF%90%E7%A0%81%E5%A4%B4%20%EC%84%B1%EC%82%B0%ED%8F%AC%ED%95%AD%EC%A2%85%ED%95%A9%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">船程≈15分</span><time>11:20前后</time><div><b>乘船前往牛岛 <small>우도</small></b><p data-editable>船班会随季节、天气和航线调整，不锁死具体班次；当天确认末班船。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">船程≈15分</span><time>11:40</time><div><b>牛岛慢游 + 午餐 <small>우도</small></b><p data-editable>约 3 小时 40 分｜选西滨白沙或下古水洞 1–2 站，再安排花生冰淇淋和坐下吃午餐。11 人优先当地观光巴士或提前约车，不分散骑电动车。《苦尽甘来》</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%9A%B0%EB%8F%84" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E7%89%9B%E5%B2%9B%E6%85%A2%E6%B8%B8%20%2B%20%E5%8D%88%E9%A4%90%20%EC%9A%B0%EB%8F%84&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">短移≈10分</span><time>15:35前后</time><div><b>返回城山港</b><p data-editable>天气稳定时按计划返航；若上午已知停航，整天切换到咸德—月汀里—涉地可支陆地线。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈80分</span><time>16:05</time><div><b>城山日出峰海岸区 <small>성산일출봉</small></b><p data-editable>50 分钟｜只走免费海岸区和拍照，不安排登顶；若返航较晚则直接删除。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%9F%8E%E5%B1%B1%E6%97%A5%E5%87%BA%E5%B3%B0%E6%B5%B7%E5%B2%B8%E5%8C%BA%20%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><time>18:15</time><div><b>回到乐天城市酒店</b><p data-editable>晚餐放在乐天城市酒店附近；若牛岛返航延误，以安全返回济州市区为优先。</p></div></li>
+          </ol>
+          <div class="route-metrics"><span>🚐 车上约 2h50</span><span>⛴ 船上约 30 分</span><span>👟 约 4–6km</span></div>
+          </div>
+          <div class="east-choice" data-east-plan="coast">
+            <h4 class="print-plan-title">方案二：咸德＋月汀里＋涉地可支</h4>
+            <p class="route-thesis" data-editable-key="east-coast-thesis">全程陆地包车，不受船班影响；把咸德、月汀里和涉地可支拆成三段慢逛，拍照和咖啡时间更充裕。</p>
+            <ol class="timeline">
+              <li><span class="transfer-time" aria-label="路段时间">车程≈35分</span><time>09:30</time><div><b>乐天城市酒店出发 <small>롯데시티호텔 제주</small></b><p data-editable-key="east-coast-start">早餐后集合，从乐天城市酒店沿北部海岸前往咸德。</p></div></li>
+              <li><span class="transfer-time" aria-label="路段时间">车程≈25分</span><time>10:05</time><div><b>咸德海水浴场 <small>함덕해수욕장</small></b><p data-editable-key="east-coast-hamdeok">55 分钟｜沙滩、栈桥与犀牛峰远景</p><span class="map-links"><a href="https://map.naver.com/p/search/%ED%95%A8%EB%8D%95%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%92%B8%E5%BE%B7%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%9C%BA%20%ED%95%A8%EB%8D%95%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+              <li><span class="transfer-time" aria-label="路段时间">车程≈35分</span><time>11:25</time><div><b>月汀里海边 <small>월정리해수욕장</small></b><p data-editable-key="east-coast-woljeongri">70 分钟｜mou moon海景咖啡馆休息（warning：人多哦）；可以体验冲浪，或者就躺着</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%9B%94%EC%A0%95%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%9C%88%E6%B1%80%E9%87%8C%E6%B5%B7%E8%BE%B9%20%EC%9B%94%EC%A0%95%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+              <li><span class="transfer-time" aria-label="路段时间">车程≈15分</span><time>13:10</time><div><b>城山一带午餐 <small>성산</small></b><p data-editable-key="east-coast-lunch">80 分钟｜停车方便；海鲜锅、烤鱼或黑猪肉餐厅。</p></div></li>
+              <li><span class="transfer-time" aria-label="路段时间">车程≈80分</span><time>14:45</time><div><b>涉地可支 <small>섭지코지</small></b><p data-editable-key="east-coast-seopjikoji">75 分钟｜草地与海岬慢走；阴晴都好看，晴天穿浅色，阴天穿深色。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%B6%89%E5%9C%B0%E5%8F%AF%E6%94%AF%20%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+              <li><time>17:40</time><div><b>回到乐天城市酒店</b><p data-editable-key="east-coast-return">晚餐放在乐天城市酒店附近；其实日落时分，路过月汀里也可以停下欣赏蓝调时刻。</p></div></li>
+            </ol>
+            <div class="route-metrics"><span>🚐 车上约 3h10</span><span>☕ 咖啡休息充足</span><span>👟 约 4–5km</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="route-panel active" data-panel="west">
+        <div class="route-photo">
+          <img data-image-key="west" src="https://api.cdn.visitjeju.net/photomng/imgpath/202110/20/003f420c-6efe-41e9-93b7-00fe6ac5e83b.webp" alt="OSULLOC茶博物馆与茶园" />
+          <button class="image-edit" data-image="west" type="button">替换图片网址</button><div class="photo-tag">WEST · 서쪽</div>
+        </div>
+        <div class="route-body">
+          <div class="route-title"><div><p>DAY 01 · 9月11日 周五</p><h3 data-editable-key="panel-west-title">海边与茶园</h3></div><div class="effort"><span>轻松度</span><b>●●○○○</b></div></div>
+          <p class="route-thesis" data-editable>从安德面民宿出发走西线，不搬行李；先北上涯月，再经挟才和 OSULLOC 顺路回到民宿，减少重复跨岛。</p>
+          <ol class="timeline">
+            <li><span class="transfer-time" aria-label="路段时间">车程≈45分</span><time>09:30</time><div><b>安德面两套民宿出发 <small>안덕면 동광리</small></b><p data-editable>睡足、吃完早餐再集合；今天不换住宿、不带行李。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈30分</span><time>10:15</time><div><b>涯月汉潭海岸 <small>애월 한담해안산책로</small></b><p data-editable>60 分钟｜走 20–30 分钟就坐下喝咖啡</p><span class="map-links"><a href="https://map.naver.com/p/search/%ED%95%9C%EB%8B%B4%ED%95%B4%EC%95%88%EC%82%B0%EC%B1%85%EB%A1%9C" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%B6%AF%E6%9C%88%E6%B1%89%E6%BD%AD%E6%B5%B7%E5%B2%B8%20%EC%95%A0%EC%9B%94%20%ED%95%9C%EB%8B%B4%ED%95%B4%EC%95%88%EC%82%B0%EC%B1%85%EB%A1%9C&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">短移≈5分</span><time>11:45</time><div><b>挟才海水浴场 <small>협재해수욕장</small></b><p data-editable>65 分钟｜看飞扬岛与浅色海水，沙滩边直接午餐。休止符咖啡店、bery1.在从涯月到挟才得路上。“所有的争议在你中午到达c挟才得时候都会平静下来”--小红书说的，天气不好当我没说。</p><span class="map-links"><a href="https://map.naver.com/p/search/%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%8C%9F%E6%89%8D%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%9C%BA%20%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈30分</span><time>12:55</time><div><b>挟才 / 翰林午餐 <small>한림</small></b><p data-editable>80 分钟｜这么好的天气大家散开随便吃点吧，一路上咖啡甜品可能已经吃饱。不爱吃甜的朋友吃韩餐。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈15分</span><time>14:45</time><div><b>OSULLOC茶博物馆 <small>오설록티뮤지엄</small></b><p data-editable>75 分钟｜室内展览、茶园、甜点； 09:00–18:00；在山里，不在海边，喜欢抹茶和茶山的可去，跟杭州那个差不多（maybe天气好的话在挟才待一天更舒服，浙江人觉得茶山阴天好看）。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%98%A4%EC%84%A4%EB%A1%9D%ED%8B%B0%EB%AE%A4%EC%A7%80%EC%97%84" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20OSULLOC%E8%8C%B6%E5%8D%9A%E7%89%A9%E9%A6%86%20%EC%98%A4%EC%84%A4%EB%A1%9D%ED%8B%B0%EB%AE%A4%EC%A7%80%EC%97%84&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><time>16:15</time><div><b>回到安德面民宿 <small>안덕면 동광리</small></b><p data-editable>回 Beuriana Private 与 Beurini Private 休息；今晚仍住民宿，晚餐优先在安德面或中文旅游区解决。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%95%88%EB%8D%95%EB%A9%B4%20%EB%8F%99%EA%B4%91%EB%A6%AC%205-210" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%9B%9E%E5%88%B0%E5%AE%89%E5%BE%B7%E9%9D%A2%E6%B0%91%E5%AE%BF%20%EC%95%88%EB%8D%95%EB%A9%B4%20%EB%8F%99%EA%B4%91%EB%A6%AC&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+          </ol>
+          <div class="route-metrics"><span>🚐 车上约 2h05</span><span>🧳 无需搬行李</span><span>🏡 民宿第 2 晚</span></div>
+        </div>
+      </article>
+
+      <article class="route-panel" data-panel="south">
+        <div class="route-photo">
+          <img data-image-key="south" src="https://api.cdn.visitjeju.net/photomng/imgpath/202410/21/1690de57-e791-4712-84e9-3963a82de0f1.webp" alt="中文大浦海岸柱状节理带" />
+          <button class="image-edit" data-image="south" type="button">替换图片网址</button><div class="photo-tag">SOUTH · 남쪽</div>
+        </div>
+        <div class="route-body">
+          <div class="route-title"><div><p>DAY 02 · 9月12日 周六</p><h3 data-editable-key="panel-south-title">西归浦慢游</h3></div><div class="effort"><span>轻松度</span><b>●●●○○</b></div></div>
+          <p class="route-thesis" data-editable>西归浦主要是休息了朋友们，不打卡，只躺平（民宿距离西岸不算远，也可以在西岸躺）。第二天从安德面民宿退房后带行李走南线，下午逛完西归浦再北上入住乐天城市。</p>
+          <ol class="timeline">
+            <li><span class="transfer-time" aria-label="路段时间">车程≈20分</span><time>09:30</time><div><b>安德面民宿退房出发 <small>안덕면 동광리</small></b><p data-editable>睡足、吃完早餐再集合；两套民宿同时退房，行李随车，今天完成唯一一次换住宿。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈15分</span><time>09:50</time><div><b>药泉寺 <small>약천사</small></b><p data-editable>40 分钟｜庭院安静、可看海。可去可不去，想看韩国寺庙（佛教）可去（模范出租车拍摄点）。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%95%BD%EC%B2%9C%EC%82%AC" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E8%8D%AF%E6%B3%89%E5%AF%BA%20%EC%95%BD%EC%B2%9C%EC%82%AC&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">短移≈10分</span><time>10:45</time><div><b>柱状节理带 <small>주상절리대</small></b><p data-editable>55 分钟｜观景台和短步道，地貌辨识度高、走路不多。熔岩冷却后的济州岛自然奇观，挺小的，半小时左右会走完。（下午背光看不清，所以朋友们还是早上中午去比较好）</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%A4%91%EB%AC%B8%EB%8C%80%ED%8F%AC%ED%95%B4%EC%95%88%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%9F%B1%E7%8A%B6%E8%8A%82%E7%90%86%E5%B8%A6%20%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈20分</span><time>11:50</time><div><b>中文旅游区午餐 <small>중문관광단지</small></b><p data-editable>80 分钟｜绿荫；烤肉。</p></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">短移≈15分</span><time>13:30</time><div><b>天地渊瀑布 <small>천지연폭포</small></b><p data-editable>70 分钟｜入口到瀑布为缓坡步道（warning：没有国内壮阔，但是小岛就是这样，可以不去，在房间躺着or自己逛周边，自由活动）。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%B2%9C%EC%A7%80%EC%97%B0%ED%8F%AD%ED%8F%AC" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%A4%A9%E5%9C%B0%E6%B8%8A%E7%80%91%E5%B8%83%20%EC%B2%9C%EC%A7%80%EC%97%B0%ED%8F%AD%ED%8F%AC&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">车程≈65分</span><time>14:55</time><div><b>每日偶来市场 <small>서귀포매일올레시장</small></b><p data-editable>约 80 分钟｜逛吃逛吃；橘子糯米糍、生鱼片（不喜欢的可以在中文区吃中餐或者汤饭之类）。结束后直接北上。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E6%AF%8F%E6%97%A5%E5%81%B6%E6%9D%A5%E5%B8%82%E5%9C%BA%20%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+            <li><span class="transfer-time" aria-label="路段时间">市区短移≈10分</span><time>16:15</time><div><b>前往济州市区 <small>제주시</small></b><p data-editable>市场结束后乘车约 60–70 分钟北上济州市区；行李已在车上，途中不再增加景点。</p></div></li>
+            <li><time>17:30</time><div><b>入住乐天城市酒店 <small>롯데시티호텔 제주</small></b><p data-editable>入住乐天城市酒店并连续住两晚；晚上可在莲洞、老衡洞附近自由晚餐和采购。</p><span class="map-links"><a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="https://uri.amap.com/search?keyword=%E6%B5%8E%E5%B7%9E%E5%B2%9B%20%E5%85%A5%E4%BD%8F%E4%B9%90%E5%A4%A9%E5%9F%8E%E5%B8%82%E9%85%92%E5%BA%97%20%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC&amp;view=map&amp;src=jeju-team-guide&amp;callnative=1" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div></li>
+          </ol>
+          <div class="route-metrics"><span>🚐 当天车上约 2h35</span><span>🧳 行李随车</span><span>🛏 乐天城市第 1 晚</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="map-section" id="map-section">
+      <div class="wrap map-head"><div><p class="section-kicker light">BILINGUAL ROUTE MAP</p><h2>中韩双语路线地图</h2></div><div class="map-legend"><button data-map-route="all" class="active">全部</button><button data-map-route="west">西线</button><button data-map-route="south">南线</button><button data-map-route="east">东线</button></div></div>
+      <div class="map-wrap wrap"><div id="map" aria-label="济州岛三日路线互动地图"></div><aside class="map-note"><b>怎么看这张图</b><p>彩色线是片区关系示意，不等同于实际道路导航。东线两套方案均用珊瑚色；点标记可看中文 + 韩语名称，并选择 NAVER 或高德地图。</p><div class="legend-row"><i class="dot-east"></i>东线两案</div><div class="legend-row"><i class="dot-west"></i>西线</div><div class="legend-row"><i class="dot-south"></i>南线</div></aside></div>
+    </section>
+
+    <section class="decision wrap">
+      <div class="decision-heading"><div><p class="section-kicker">KEEP IT EASY</p><h2>不累的关键，不是少去一个点</h2></div></div>
+      <div class="decision-grid">
+        <article><span>01</span><h3>只换一次住宿</h3><p data-editable>前两晚分住安德面 Beuriana Private 与 Beurini Private；周六南线结束后统一带行李北上，后两晚连续住济州市乐天城市酒店。</p></article>
+        <article><span>02</span><h3>司机每天只走一个方向</h3><p data-editable>景点比较分散，所以尽量避免反复。</p></article>
+        <article><span>03</span><h3>住宿决定路线顺序</h3><p data-editable>安德面适合先走西线和南线；搬到济州市区后再走东线，最后一天去机场也更从容。三张展示图和原有浏览方式保持不变。</p></article>
+      </div>
+    </section>
+
+    <section class="arrival wrap">
+      <div class="arrival-card"><p class="section-kicker">ARRIVAL · THU 10</p><h3>机场直接去安德面民宿</h3><p data-editable>机场集合后直接前往东广里两套民宿，包车约 45–60 分钟；抵达后按房间分组入住，欢迎晚餐放在安德面或中文旅游区，不再加远距离景点。</p></div>
+      <div class="arrival-card"><p class="section-kicker">DEPARTURE · MON 14</p><h3>乐天城市酒店前往机场</h3><p data-editable>乐天城市酒店到济州机场通常只需约 10–15 分钟；建议仍按国际航班起飞前约 3 小时离店。晚班机可先寄存行李，在莲洞或市区活动后再去机场。</p></div>
+    </section>
+
+    <section class="names wrap">
+      <div><p class="section-kicker">SHOW THE DRIVER</p><h2>给司机看的地名表</h2></div>
+      <div class="name-grid">
+        <span>城山港客运码头</span><b>성산포항종합여객터미널</b><span>牛岛</span><b>우도</b>
+        <span>咸德海水浴场</span><b>함덕해수욕장</b><span>月汀里海水浴场</span><b>월정리해수욕장</b>
+        <span>城山日出峰</span><b>성산일출봉</b><span>涉地可支</span><b>섭지코지</b>
+        <span>汉潭海岸散步路</span><b>한담해안산책로</b><span>挟才海水浴场</span><b>협재해수욕장</b>
+        <span>OSULLOC茶博物馆</span><b>오설록티뮤지엄</b><span>乐天城市酒店济州</span><b>롯데시티호텔 제주</b>
+        <span>Beuriana Private</span><b>서귀포시 안덕면 동광리 5-210</b><span>Beurini Private</span><b>서귀포시 안덕면 동광리 5-153</b>
+        <span>药泉寺</span><b>약천사</b><span>中文大浦柱状节理带</span><b>중문대포해안 주상절리대</b>
+        <span>天地渊瀑布</span><b>천지연폭포</b><span>西归浦每日偶来市场</span><b>서귀포매일올레시장</b>
+      </div>
+    </section>
+
+    <section class="edit-tools wrap" id="tools">
+      <div><p class="section-kicker">EDIT THIS GUIDE</p><h2>这页可以继续改</h2><p>开启后，虚线框文字可直接点进去修改；图片可换成任意公开图片网址。修改仅保存在当前浏览器，导出备份后可发给同事或交给我合并成团队统一版。</p></div>
+      <div class="tool-buttons"><button id="edit-toggle" class="primary-btn" type="button">开启编辑模式</button><button id="print-guide" class="ghost-btn" type="button">打印 / 导出 PDF</button><button id="export-edits" class="ghost-btn" type="button">导出修改备份</button><button id="reset-edits" class="text-btn" type="button">恢复初始内容</button></div>
+    </section>
+
+    <section class="sources wrap">
+      <p class="section-kicker">CHECKED · 2026.08.16</p><h2>信息来源与出发前复核</h2>
+      <p>路线判断综合济州官方旅游资料与片区位置。景区开放时间、票价、海况和团队预约可能变化，建议出发前 7 天让包车方再次确认。</p>
+      <div class="source-links">
+        <a href="https://m.visitjeju.net/cn/detail/view?contentsid=CONT_000000000500477" target="_blank" rel="noreferrer">牛岛与渡轮信息 · VisitJeju ↗</a>
+        <a href="https://www.visitjeju.net/cn/detail/view?contentsid=CONT_000000000500349" target="_blank" rel="noreferrer">城山日出峰 · VisitJeju ↗</a>
+        <a href="https://www.visitjeju.net/cn/detail/view?contentsid=CONT_000000000500457" target="_blank" rel="noreferrer">OSULLOC · VisitJeju ↗</a>
+        <a href="https://m.visitjeju.net/cn/detail/view?contentsid=CNTS_000000000020476" target="_blank" rel="noreferrer">柱状节理带 · VisitJeju ↗</a>
+        <a href="https://visitjeju.net/zh/detail/view?contentsid=CNTS_300000000014629" target="_blank" rel="noreferrer">2026 海水浴场资讯 ↗</a>
+        <a href="https://www.visitjeju.net/pdf/Official%20Jeju%20Tourism%20Guidebook_zh.pdf" target="_blank" rel="noreferrer">济州官方中文指南 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p>JEJU TEAM TRIP · 2026</p><a href="#top">回到顶部 ↑</a></div></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>const routeData={
+  east:{color:"#ed6a4f",points:[
+    [33.4907,126.486,"乐天城市酒店济州","롯데시티호텔 제주","https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"],
+    [33.4702,126.9335,"城山港客运码头","성산포항종합여객터미널","https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%ED%8F%AC%ED%95%AD%EC%A2%85%ED%95%A9%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90"],
+    [33.5064,126.9534,"牛岛","우도","https://map.naver.com/p/search/%EC%9A%B0%EB%8F%84"],
+    [33.4621,126.9364,"城山日出峰","성산일출봉","https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89"],
+    [33.4907,126.486,"乐天城市酒店济州","롯데시티호텔 제주","https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"]]},
+  eastAlt:{color:"#ed6a4f",points:[
+    [33.4907,126.486,"乐天城市酒店济州","롯데시티호텔 제주","https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"],
+    [33.5431,126.6692,"咸德海水浴场","함덕해수욕장","https://map.naver.com/p/search/%ED%95%A8%EB%8D%95%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"],
+    [33.5565,126.7958,"月汀里海水浴场","월정리해수욕장","https://map.naver.com/p/search/%EC%9B%94%EC%A0%95%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"],
+    [33.4239,126.9294,"涉地可支","섭지코지","https://map.naver.com/p/search/%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80"],
+    [33.4907,126.486,"乐天城市酒店济州","롯데시티호텔 제주","https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"]]},
+  west:{color:"#d8a916",points:[
+    [33.304,126.331,"安德面两套民宿","안덕면 동광리","https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%95%88%EB%8D%95%EB%A9%B4%20%EB%8F%99%EA%B4%91%EB%A6%AC%205-210"],
+    [33.463,126.31,"涯月汉潭海岸","애월 한담해안","https://map.naver.com/p/search/%ED%95%9C%EB%8B%B4%ED%95%B4%EC%95%88%EC%82%B0%EC%B1%85%EB%A1%9C"],
+    [33.394,126.239,"挟才海水浴场","협재해수욕장","https://map.naver.com/p/search/%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"],
+    [33.306,126.2901,"OSULLOC茶博物馆","오설록티뮤지엄","https://map.naver.com/p/search/%EC%98%A4%EC%84%A4%EB%A1%9D%ED%8B%B0%EB%AE%A4%EC%A7%80%EC%97%84"],
+    [33.304,126.331,"安德面两套民宿","안덕면 동광리","https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%95%88%EB%8D%95%EB%A9%B4%20%EB%8F%99%EA%B4%91%EB%A6%AC%205-210"]]},
+  south:{color:"#167e82",points:[
+    [33.304,126.331,"安德面两套民宿","안덕면 동광리","https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%95%88%EB%8D%95%EB%A9%B4%20%EB%8F%99%EA%B4%91%EB%A6%AC%205-210"],
+    [33.245,126.4503,"药泉寺","약천사","https://map.naver.com/p/search/%EC%95%BD%EC%B2%9C%EC%82%AC"],
+    [33.2383,126.4259,"中文大浦柱状节理带","중문대포해안 주상절리대","https://map.naver.com/p/search/%EC%A4%91%EB%AC%B8%EB%8C%80%ED%8F%AC%ED%95%B4%EC%95%88%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80"],
+    [33.2469,126.5544,"天地渊瀑布","천지연폭포","https://map.naver.com/p/search/%EC%B2%9C%EC%A7%80%EC%97%B0%ED%8F%AD%ED%8F%AC"],
+    [33.2502,126.5639,"西归浦每日偶来市场","서귀포매일올레시장","https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5"],
+    [33.4907,126.486,"乐天城市酒店济州","롯데시티호텔 제주","https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EC%A0%9C%EC%A3%BC"]]}
+};
+
+function amapSearchUrl(cn,kr){
+  const keyword=encodeURIComponent(`济州岛 ${cn} ${kr}`.trim());
+  return `https://uri.amap.com/search?keyword=${keyword}&view=map&src=jeju-team-guide&callnative=1`;
+}
+
+document.querySelectorAll('.timeline a[href*="map.naver.com"]').forEach(naverLink=>{
+  if(naverLink.closest(".map-links"))return;
+  const item=naverLink.closest("li");
+  const label=item?.querySelector("b");
+  const korean=label?.querySelector("small")?.textContent.trim()||"";
+  const chinese=label?.childNodes[0]?.textContent.trim()||label?.textContent.trim()||"济州岛";
+  const links=document.createElement("span");
+  links.className="map-links";
+  naverLink.textContent="NAVER 地图 ↗";
+  naverLink.before(links);
+  links.append(naverLink);
+  const amapLink=document.createElement("a");
+  amapLink.href=amapSearchUrl(chinese,korean);
+  amapLink.target="_blank";
+  amapLink.rel="noreferrer";
+  amapLink.textContent="高德地图 ↗";
+  links.append(amapLink);
+});
+
+document.querySelectorAll(".day-tab").forEach(tab=>tab.addEventListener("click",()=>{
+  const day=tab.dataset.day;
+  document.querySelectorAll(".day-tab").forEach(item=>item.classList.toggle("active",item===tab));
+  document.querySelectorAll(".route-panel").forEach(panel=>panel.classList.toggle("active",panel.dataset.panel===day));
+}));
+
+document.querySelectorAll("[data-east-choice]").forEach(button=>button.addEventListener("click",()=>{
+  const choice=button.dataset.eastChoice;
+  document.querySelectorAll("[data-east-choice]").forEach(item=>item.classList.toggle("active",item===button));
+  document.querySelectorAll("[data-east-plan]").forEach(plan=>plan.classList.toggle("active",plan.dataset.eastPlan===choice));
+}));
+
+let map;const routeLayers={};
+if(window.L){
+  map=L.map("map",{scrollWheelZoom:false,zoomControl:true}).setView([33.37,126.55],10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+  Object.entries(routeData).forEach(([key,route])=>{
+    const group=L.layerGroup();
+    L.polyline(route.points.map(([lat,lng])=>[lat,lng]),{color:route.color,weight:5,opacity:.78,dashArray:"10 8"}).addTo(group);
+    route.points.slice(1,-1).forEach(([lat,lng,cn,kr,url],index)=>{
+      const icon=L.divIcon({className:"route-marker",html:`<span style="background:${route.color}">${index+1}</span>`,iconSize:[30,30],iconAnchor:[15,15]});
+      L.marker([lat,lng],{icon}).bindPopup(`<div class="map-popup"><b>${cn}</b><span>${kr}</span><span class="map-links"><a href="${url}" target="_blank" rel="noreferrer">NAVER 地图 ↗</a><a href="${amapSearchUrl(cn,kr)}" target="_blank" rel="noreferrer">高德地图 ↗</a></span></div>`).addTo(group);
+    });
+    group.addTo(map);routeLayers[key]=group;
+  });
+  map.fitBounds([[33.20,126.19],[33.59,126.98]],{padding:[25,25]});
+}
+
+document.querySelectorAll("[data-map-route]").forEach(button=>button.addEventListener("click",()=>{
+  const selected=button.dataset.mapRoute;
+  document.querySelectorAll("[data-map-route]").forEach(item=>item.classList.toggle("active",item===button));
+  if(!map)return;
+  Object.entries(routeLayers).forEach(([key,layer])=>{
+    const family=key==="eastAlt"?"east":key;
+    const visible=selected==="all"||selected===family;
+    if(visible&&!map.hasLayer(layer))layer.addTo(map);
+    if(!visible&&map.hasLayer(layer))map.removeLayer(layer);
+  });
+  if(selected==="all")map.fitBounds([[33.20,126.19],[33.59,126.98]],{padding:[25,25]});
+  else {
+    const points=selected==="east"?[...routeData.east.points,...routeData.eastAlt.points]:routeData[selected].points;
+    map.fitBounds(points.map(point=>[point[0],point[1]]),{padding:[50,50]});
+  }
+}));
+
+const editables=[...document.querySelectorAll("[data-editable]")];
+const keyedEditables=[...document.querySelectorAll("[data-editable-key]")];
+const editButton=document.querySelector("#edit-toggle");
+const storageKey="jeju-team-guide-edits-v5-santi-hotels";
+const backupSeed={"text":["2026.09.10—09.14｜前两晚住安德面 Beuriana Private 与 Beurini Private，后两晚住济州市乐天城市酒店；三天按西线 → 南线 → 东线安排，只换一次住宿。","周五从安德面民宿走西线并原路回住处；周六退房后慢游南线，傍晚带行李北上入住济州市乐天城市；周日从市区出发，东线在“牛岛 + 日出峰”和“咸德 + 月汀里 + 涉地可支”之间二选一。","牛岛作为东线主角，岛上只选 1–2 个海滩和一顿午餐，不赶环岛全景点。咸德、月汀里和涉地可支改为停航时的陆地备选。","早餐后准时集合，从乐天城市酒店直接去城山港，不在北部海岸加停靠点。","现场以当天船班为准，预留购票、证件核验和排队登船时间。","船班会随季节、天气和航线调整，不锁死具体班次；当天确认末班船。","约 3 小时 40 分｜选西滨白沙或下古水洞 1–2 站，再安排花生冰淇淋和坐下吃午餐。11 人优先当地观光巴士或提前约车，不分散骑电动车。《苦尽甘来》","天气稳定时按计划返航；若上午已知停航，整天切换到咸德—月汀里—涉地可支陆地线。","50 分钟｜只走免费海岸区和拍照，不安排登顶；若返航较晚则直接删除。","晚餐放在乐天城市酒店附近；若牛岛返航延误，以安全返回济州市区为优先。","从安德面民宿出发走西线，不搬行李；先北上涯月，再经挟才和 OSULLOC 顺路回到民宿，减少重复跨岛。","睡足、吃完早餐再集合；今天不换住宿、不带行李。","60 分钟｜走 20–30 分钟就坐下喝咖啡","65 分钟｜看飞扬岛与浅色海水，沙滩边直接午餐。休止符咖啡店、bery1.在从涯月到挟才得路上。“所有的争议在你中午到达c挟才得时候都会平静下来”--小红书说的，天气不好当我没说。","80 分钟｜这么好的天气大家散开随便吃点吧，一路上咖啡甜品可能已经吃饱。不爱吃甜的朋友吃韩餐。","75 分钟｜室内展览、茶园、甜点； 09:00–18:00；在山里，不在海边，喜欢抹茶和茶山的可去，跟杭州那个差不多（maybe天气好的话在挟才待一天更舒服，浙江人觉得茶山阴天好看）。","回 Beuriana Private 与 Beurini Private 休息；今晚仍住民宿，晚餐优先在安德面或中文旅游区解决。","西归浦主要是休息了朋友们，不打卡，只躺平（民宿距离西岸不算远，也可以在西岸躺）。第二天从安德面民宿退房后带行李走南线，下午逛完西归浦再北上入住乐天城市。","睡足、吃完早餐再集合；两套民宿同时退房，行李随车，今天完成唯一一次换住宿。","40 分钟｜庭院安静、可看海。可去可不去，想看韩国寺庙（佛教）可去（模范出租车拍摄点）。","55 分钟｜观景台和短步道，地貌辨识度高、走路不多。熔岩冷却后的济州岛自然奇观，挺小的，半小时左右会走完。（下午背光看不清，所以朋友们还是早上中午去比较好）","80 分钟｜绿荫；烤肉。","70 分钟｜入口到瀑布为缓坡步道（warning：没有国内壮阔，但是小岛就是这样，可以不去，在房间躺着or自己逛周边，自由活动）。","约 80 分钟｜逛吃逛吃；橘子糯米糍、生鱼片（不喜欢的可以在中文区吃中餐或者汤饭之类）。结束后直接北上。","市场结束后乘车约 60–70 分钟北上济州市区；行李已在车上，途中不再增加景点。","入住乐天城市酒店并连续住两晚；晚上可在莲洞、老衡洞附近自由晚餐和采购。","前两晚分住安德面 Beuriana Private 与 Beurini Private；周六南线结束后统一带行李北上，后两晚连续住济州市乐天城市酒店。","景点比较分散，所以尽量避免反复。","安德面适合先走西线和南线；搬到济州市区后再走东线，最后一天去机场也更从容。三张展示图和原有浏览方式保持不变。","机场集合后直接前往东广里两套民宿，包车约 45–60 分钟；抵达后按房间分组入住，欢迎晚餐放在安德面或中文旅游区，不再加远距离景点。","乐天城市酒店到济州机场通常只需约 10–15 分钟；建议仍按国际航班起飞前约 3 小时离店。晚班机可先寄存行李，在莲洞或市区活动后再去机场。"],"keyedText":{"routes-heading":"三天，三个方向","tab-east-title":"东线 · 二选一","tab-west-title":"西线 · 茶园","tab-south-title":"南线 · 瀑布","panel-east-title":"东线二选一","east-coast-thesis":"全程陆地包车，不受船班影响；把咸德、月汀里和涉地可支拆成三段慢逛，拍照和咖啡时间更充裕。","east-coast-start":"早餐后集合，从乐天城市酒店沿北部海岸前往咸德。","east-coast-hamdeok":"55 分钟｜沙滩、栈桥与犀牛峰远景","east-coast-woljeongri":"70 分钟｜mou moon海景咖啡馆休息（warning：人多哦）；可以体验冲浪，或者就躺着","east-coast-lunch":"80 分钟｜停车方便；海鲜锅、烤鱼或黑猪肉餐厅。","east-coast-seopjikoji":"75 分钟｜草地与海岬慢走；阴晴都好看，晴天穿浅色，阴天穿深色。","east-coast-return":"晚餐放在乐天城市酒店附近；其实日落时分，路过月汀里也可以停下欣赏蓝调时刻。","panel-west-title":"海边与茶园","panel-south-title":"西归浦慢游"},"images":{"east":"https://api.cdn.visitjeju.net/photomng/imgpath/202409/20/c8bf6191-832c-4605-a948-96f07f6112d2.webp","west":"https://api.cdn.visitjeju.net/photomng/imgpath/202110/20/003f420c-6efe-41e9-93b7-00fe6ac5e83b.webp","south":"https://api.cdn.visitjeju.net/photomng/imgpath/202410/21/1690de57-e791-4712-84e9-3963a82de0f1.webp"}};
+let editing=false;
+function snapshot(){return{text:editables.map(node=>node.innerHTML),keyedText:keyedEditables.reduce((result,node)=>({...result,[node.dataset.editableKey]:node.innerHTML}),{}),images:[...document.querySelectorAll("[data-image-key]")].reduce((result,image)=>({...result,[image.dataset.imageKey]:image.src}),{})}}
+function save(){localStorage.setItem(storageKey,JSON.stringify(snapshot()))}
+function applySaved(data){if(!data)return;if(Array.isArray(data.text))data.text.forEach((html,index)=>{if(editables[index]&&typeof html==="string")editables[index].innerHTML=html});if(data.keyedText)Object.entries(data.keyedText).forEach(([key,html])=>{const node=document.querySelector(`[data-editable-key="${key}"]`);if(node&&typeof html==="string")node.innerHTML=html});if(data.images)Object.entries(data.images).forEach(([key,src])=>{const image=document.querySelector(`[data-image-key="${key}"]`);if(image&&typeof src==="string")image.src=src})}
+function readStored(key){try{return JSON.parse(localStorage.getItem(key))}catch(_){return null}}
+try{
+  let saved=readStored(storageKey);
+  if(!saved){saved=backupSeed;localStorage.setItem(storageKey,JSON.stringify(saved))}
+  applySaved(saved);
+}catch(_){}
+const routeOrder=["west","south","east"];
+const daySwitcher=document.querySelector(".day-switcher");
+const routePanels=document.querySelector(".route-panels");
+routeOrder.forEach(day=>{
+  const tab=document.querySelector(`.day-tab[data-day="${day}"]`);
+  const panel=document.querySelector(`.route-panel[data-panel="${day}"]`);
+  if(tab)daySwitcher?.append(tab);
+  if(panel)routePanels?.append(panel);
+});
+editButton.addEventListener("click",()=>{
+  editing=!editing;document.body.classList.toggle("editing",editing);
+  editables.forEach(node=>node.contentEditable=editing?"true":"false");
+  keyedEditables.forEach(node=>node.contentEditable=editing?"true":"false");
+  editButton.textContent=editing?"保存并退出编辑":"开启编辑模式";
+  if(!editing)save();
+});
+editables.forEach(node=>node.addEventListener("input",save));
+keyedEditables.forEach(node=>node.addEventListener("input",save));
+document.querySelectorAll("[data-image]").forEach(button=>button.addEventListener("click",()=>{
+  const image=document.querySelector(`[data-image-key="${button.dataset.image}"]`);
+  const next=window.prompt("粘贴一张公开图片的网址（https://…）",image.src);
+  if(next&&/^https:\/\//i.test(next)){image.src=next;save()}
+}));
+document.querySelector("#export-edits").addEventListener("click",()=>{
+  const exported=snapshot();
+  const file=new Blob([JSON.stringify(exported,null,2)],{type:"application/json"});const link=document.createElement("a");
+  link.href=URL.createObjectURL(file);link.download="济州团建攻略-修改备份.json";link.click();URL.revokeObjectURL(link.href);
+});
+document.querySelector("#print-guide")?.addEventListener("click",()=>window.print());
+document.querySelector("#reset-edits").addEventListener("click",()=>{
+  if(window.confirm("恢复网页初始内容？当前浏览器里的修改会被清除。")){localStorage.removeItem(storageKey);window.location.reload()}
+});
+</script>
+</body>
+</html>
